@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClariRead</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+
+<body>
+  <div class="chat-container">
+    <!-- Header -->
+    <header class="chat-header">
+      <div class="header-left">
+        <span class="logo-icon">📖</span>
+        <h1>ClariRead</h1>
+      </div>
+      <div class="header-right">
+        <button id="newChatBtn" class="icon-btn" title="New chat">🔄</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Credibility Badge (shown after analysis) -->
+    <div id="credibilityBar" class="credibility-bar hidden">
+      <div class="cred-score" id="credScore">--</div>
+      <div class="cred-info">
+        <span class="cred-type" id="credType">Analyzing...</span>
+        <span class="cred-reason" id="credReason"></span>
+      </div>
+      <button id="audioBtn" class="audio-btn" title="Listen to summary">🔊</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="chatMessages" class="chat-messages">
+      <!-- Welcome state -->
+      <div id="welcomeState" class="welcome-state">
+        <div class="welcome-icon">💬</div>
+        <h2>Chat with this page</h2>
+        <p>Get summaries, ask questions, extract action items</p>
+        <button id="startAnalyzeBtn" class="primary-btn">
+          <span class="btn-icon">✨</span>
+          Analyze Page
+        </button>
+        <p class="shortcut-hint">or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>S</kbd></p>
+      </div>
+    </div>
+
+    <!-- Quick Actions (shown after analysis) -->
+    <div id="quickActions" class="quick-actions hidden">
+      <button class="quick-btn" data-action="summarize">📋 Summary</button>
+      <button class="quick-btn" data-action="actions">☑️ Actions</button>
+      <button class="quick-btn" data-action="facts">📊 Facts</button>
+      <button class="quick-btn" data-action="listen">🔊 Listen</button>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-container">
+      <div class="chat-input-wrapper">
+        <textarea id="chatInput" placeholder="Ask about this page..." rows="1" disabled></textarea>
+        <button id="sendBtn" class="send-btn" disabled>
+          <span>↑</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../../dist/panel/panel.js"></script>
+</body>
+
+</html>

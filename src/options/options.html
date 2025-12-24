@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClariRead Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📖</span>
+                <h1>ClariRead Settings</h1>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>LLM Provider</h2>
+            <p class="section-desc">Choose which AI service to use for summarization.</p>
+
+            <div class="provider-grid">
+                <label class="provider-card" data-provider="groq">
+                    <input type="radio" name="provider" value="groq">
+                    <div class="provider-content">
+                        <span class="provider-badge free">FREE</span>
+                        <h3>Groq</h3>
+                        <p>Fast inference. Free API key required.</p>
+                    </div>
+                </label>
+
+                <label class="provider-card" data-provider="gemini">
+                    <input type="radio" name="provider" value="gemini">
+                    <div class="provider-content">
+                        <span class="provider-badge free">FREE</span>
+                        <h3>Gemini</h3>
+                        <p>Google AI. Free tier available.</p>
+                    </div>
+                </label>
+
+                <label class="provider-card" data-provider="openai">
+                    <input type="radio" name="provider" value="openai">
+                    <div class="provider-content">
+                        <span class="provider-badge paid">PAID</span>
+                        <h3>OpenAI</h3>
+                        <p>GPT models. BYOK - use any model.</p>
+                    </div>
+                </label>
+
+                <label class="provider-card" data-provider="anthropic">
+                    <input type="radio" name="provider" value="anthropic">
+                    <div class="provider-content">
+                        <span class="provider-badge paid">PAID</span>
+                        <h3>Anthropic</h3>
+                        <p>Claude models. BYOK - use any model.</p>
+                    </div>
+                </label>
+
+                <label class="provider-card" data-provider="ollama">
+                    <input type="radio" name="provider" value="ollama">
+                    <div class="provider-content">
+                        <span class="provider-badge local">LOCAL</span>
+                        <h3>Ollama</h3>
+                        <p>Run models locally. Fully offline.</p>
+                    </div>
+                </label>
+
+                <label class="provider-card" data-provider="textrank">
+                    <input type="radio" name="provider" value="textrank">
+                    <div class="provider-content">
+                        <span class="provider-badge basic">BASIC</span>
+                        <h3>No LLM</h3>
+                        <p>Basic extractive summary. Limited features.</p>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <section id="apiKeySection" class="section">
+            <h2>API Key</h2>
+            <p class="section-desc" id="apiKeyDesc">Enter your API key for the selected provider.</p>
+
+            <div class="form-group">
+                <label for="modelInput">Model</label>
+                <div class="model-input-group">
+                    <input type="text" id="modelInput" list="modelSuggestions" placeholder="Enter or select a model">
+                    <datalist id="modelSuggestions">
+                        <!-- Populated by JS -->
+                    </datalist>
+                </div>
+                <p class="input-hint">Type any model name or select from suggestions. New models work automatically.</p>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="apiKeyInput" placeholder="sk-..." autocomplete="off">
+                <button id="toggleVisibility" class="icon-btn" title="Show/hide key">👁️</button>
+            </div>
+
+            <div class="help-links">
+                <a id="getKeyLink" href="#" target="_blank">Get a free API key →</a>
+            </div>
+
+            <div class="button-row">
+                <button id="saveKeyBtn" class="primary-btn">Save API Key</button>
+                <button id="testKeyBtn" class="secondary-btn">Test Connection</button>
+            </div>
+
+            <div id="keyStatus" class="status hidden"></div>
+        </section>
+
+        <section id="ollamaSection" class="section hidden">
+            <h2>Ollama Configuration</h2>
+            <p class="section-desc">Configure your local Ollama instance.</p>
+
+            <div class="form-group">
+                <label for="ollamaEndpoint">Endpoint URL</label>
+                <input type="text" id="ollamaEndpoint" value="http://localhost:11434"
+                    placeholder="http://localhost:11434">
+            </div>
+
+            <div class="form-group">
+                <label for="ollamaModel">Model Name</label>
+                <input type="text" id="ollamaModel" value="llama3.2" placeholder="llama3.2">
+            </div>
+
+            <div class="button-row">
+                <button id="saveOllamaBtn" class="primary-btn">Save Configuration</button>
+                <button id="testOllamaBtn" class="secondary-btn">Test Connection</button>
+            </div>
+
+            <div id="ollamaStatus" class="status hidden"></div>
+        </section>
+
+        <section class="section">
+            <h2>Privacy</h2>
+            <div class="privacy-info">
+                <div class="privacy-item">
+                    <span class="privacy-icon">🔒</span>
+                    <div>
+                        <h4>API keys stored locally only</h4>
+                        <p>Never synced, never sent to our servers.</p>
+                    </div>
+                </div>
+                <div class="privacy-item">
+                    <span class="privacy-icon">📡</span>
+                    <div>
+                        <h4>Direct API calls</h4>
+                        <p>Your content goes only to your chosen LLM provider.</p>
+                    </div>
+                </div>
+                <div class="privacy-item">
+                    <span class="privacy-icon">🚫</span>
+                    <div>
+                        <h4>Zero telemetry</h4>
+                        <p>No analytics, no tracking, no data collection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>ClariRead v1.0.0 • <a href="https://github.com/shaurya/clariread" target="_blank">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script type="module" src="../../dist/options/options.js"></script>
+</body>
+
+</html>

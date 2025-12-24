@@ -1,0 +1,22 @@
+{
+    "name": "clariread",
+    "version": "1.0.0",
+    "description": "Privacy-first web summarizer with BYOK LLM support",
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/build.js",
+        "build:chrome": "node scripts/build.js chrome",
+        "build:firefox": "node scripts/build.js firefox",
+        "watch": "node scripts/build.js --watch",
+        "clean": "rm -rf dist"
+    },
+    "devDependencies": {
+        "@anthropic-ai/sdk": "^0.32.0",
+        "@types/chrome": "^0.0.260",
+        "esbuild": "^0.20.0",
+        "sharp": "^0.34.5"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^0.32.0"
+    }
+}

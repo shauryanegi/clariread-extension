@@ -1,0 +1,63 @@
+{
+    "manifest_version": 2,
+    "name": "ClariRead",
+    "version": "1.0.0",
+    "description": "Extract structured notes, action items, and key facts from any webpage. Privacy-first with BYOK LLM support.",
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "permissions": [
+        "activeTab",
+        "storage",
+        "contextMenus",
+        "https://api.openai.com/*",
+        "https://api.anthropic.com/*",
+        "https://generativelanguage.googleapis.com/*",
+        "https://api.groq.com/*",
+        "http://localhost:*/*"
+    ],
+    "background": {
+        "scripts": [
+            "dist/background/service.js"
+        ],
+        "persistent": false
+    },
+    "sidebar_action": {
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png"
+        },
+        "default_title": "ClariRead",
+        "default_panel": "src/panel/panel.html"
+    },
+    "browser_action": {
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png"
+        },
+        "default_title": "ClariRead"
+    },
+    "options_ui": {
+        "page": "src/options/options.html",
+        "open_in_tab": true
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "dist/content/content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "clariread@extension.local",
+            "strict_min_version": "109.0"
+        }
+    }
+}
