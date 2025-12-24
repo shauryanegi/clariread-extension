@@ -1,88 +1,102 @@
 <p align="center">
-  <img src="icons/logo-premium.png" width="200" height="200" alt="ClariRead Logo">
+  <img src="icons/logo-premium.png" width="180" height="180" alt="ClariRead Logo">
 </p>
 
 # ClariRead 📖✨
 
-A privacy-first browser extension that extracts structured notes, action items, and key facts from any webpage.
+**Turn Information Overload into Instant Clarity.**
 
-## Features
+ClariRead is a privacy-first browser extension that transforms messy, long webpages into clean, structured insights. Unlike other summarizers that just give you a wall of text, ClariRead acts as an intelligent analyst, extracting:
+- 🎯 **Executive Summaries**
+- ✅ **Action Items**
+- 💡 **Key Facts & Figures**
+- ❓ **Thought-Provoking Questions**
 
-- **Structured Extraction**: Get summaries, action items, key facts, and open questions
-- **Multiple LLM Options**: 
-  - 🆓 **Groq** (Free) - Fast inference with Llama 3.1
-  - 🆓 **Gemini** (Free tier) - Google's Gemini Flash
-  - 💳 **OpenAI** - GPT-4o-mini (BYOK)
-  - 💳 **Anthropic** - Claude 3 Haiku (BYOK)
-  - 🏠 **Ollama** - Run locally, fully offline
-  - 📝 **Basic Mode** - No LLM needed (limited)
-- **Privacy First**: API keys stored locally, zero telemetry
-- **Cross-Browser**: Works on Chrome and Firefox
-- **Export**: Copy as Markdown with one click
+Best of all? **It's 100% private.** Your browsing history never leaves your device. You bring your own AI intelligence (API key) or run it entirely offline with Ollama.
 
-## 🚀 Installation
+---
 
-### Option 1: Install from Source (Recommended for Developers)
+## ✨ Features
 
-**Chrome / Edge / Brave**
-1. Clone this repository.
-2. Run `npm install` then `npm run build:chrome`.
-3. Open `chrome://extensions`.
-4. Enable **Developer mode** (top right).
-5. Click **Load unpacked** and select the `dist` folder.
+- **Privacy by Design**: No tracking, no analytics, no middleman servers.
+- **Flexible Intelligence**: Support for:
+  - 🆓 **Groq** (Fast Llama 3.1) - *Recommended for speed*
+  - 🧠 **OpenAI** (GPT-4o)
+  - 🤖 **Anthropic** (Claude 3.5 Sonnet)
+  - 🏠 **Ollama** (100% Offline / Local)
+  - ✨ **Gemini** (Google's Flash models)
+- **Structured Output**: Get usable notes, not just generic paragraphs.
+- **One-Click Export**: Copy everything to Markdown for Notion, Obsidian, or your favorite notes app.
 
-**Firefox**
-1. Clone this repository.
-2. Run `npm install` then `npm run build:firefox`.
-3. Open `about:debugging#/runtime/this-firefox`.
-4. Click **Load Temporary Add-on...**
-5. Select `dist/manifest.json`.
+---
 
-### Option 2: Install from Release Package
+## 🚀 How to Install (For Everyone)
 
-If you have downloaded the `.zip` release (`clariread-chrome.zip` or `clariread-firefox.zip`):
+You don't need to be a developer to use ClariRead! We provide ready-to-use packages.
 
-1. **Unzip** the file.
-2. Follow the "Load unpacked" (Chrome) or "Load Temporary Add-on" (Firefox) steps above, selecting the unzipped folder.
+### 1️⃣ Download
+Go to the code list above and download the **`.zip`** file for your browser:
+- **Chrome / Brave / Edge:** Download `clariread-chrome.zip`
+- **Firefox:** Download `clariread-firefox.zip`
 
-## Development
+*(Don't see them? You can also click the green "Code" button -> "Download ZIP", unzip it, and look inside)*
+
+### 2️⃣ Install on Chrome / Edge / Brave
+1. **Unzip** the `clariread-chrome.zip` file you just downloaded. You should now have a folder named `clariread-chrome`.
+2. Open your browser and go to `chrome://extensions`.
+3. Toggle **Developer mode** on in the top right corner.
+4. Click the **Load unpacked** button (top left).
+5. Select the **folder** you unzipped (`clariread-chrome`).
+6. Done! 🎉 Pin the extension to your toolbar.
+
+### 3️⃣ Install on Firefox
+1. **Unzip** the `clariread-firefox.zip` file.
+2. Open Firefox and enter `about:debugging` in the address bar.
+3. Click **"This Firefox"** on the left.
+4. Click **"Load Temporary Add-on..."**
+5. Go into the folder you unzipped and select the `manifest.json` file.
+6. Done! 🦊
+
+---
+
+## ⚙️ Setup & Usage
+
+1. Click the **ClariRead icon** in your browser toolbar.
+2. Click the **Settings (⚙️)** icon in the corner.
+3. Choose your AI Provider.
+   - *Recommendation:* Create a **free** account at [console.groq.com](https://console.groq.com), get an API Key, and paste it in. It's incredibly fast and free.
+4. Navigate to any article or page you want to read.
+5. Click **"Summarize Page"**.
+
+---
+
+## 💻 For Developers (Build from Source)
+
+If you want to contribute or modify the code:
 
 ```bash
-# Install dependencies
+# 1. Clone the repo
+git clone https://github.com/shauryanegi/clariread-extension.git
+cd clariread-extension
+
+# 2. Install dependencies
 npm install
 
-# Build for Chrome
-npm run build:chrome
+# 3. Build
+npm run build:chrome   # For Chrome
+npm run build:firefox  # For Firefox
 
-# Build for Firefox
-npm run build:firefox
-
-# Watch mode (auto-rebuild)
-npm run watch
+# 4. Load dist/ folder
+# Load the 'dist' folder as an unpacked extension in your browser.
 ```
 
-## Project Structure
+## 🔒 Privacy Policy
 
-```
-clariread/
-├── src/
-│   ├── content/      # Page content extraction
-│   ├── background/   # Service worker
-│   ├── llm/          # LLM provider adapters
-│   ├── panel/        # Side panel UI
-│   ├── options/      # Settings page
-│   └── utils/        # Browser API, storage, prompts
-├── dist/             # Built output
-└── icons/            # Extension icons
-```
-
-## Privacy
-
-- ✅ API keys stored in local browser storage only
-- ✅ Content sent only to your chosen LLM provider
-- ✅ No analytics, tracking, or telemetry
-- ✅ No server-side component
+ClariRead is "Local-First Software".
+- **We do not collect data.**
+- **We do not have a backend server.**
+- Your API keys are saved in your browser's local storage.
+- Page content is sent **directly** from your browser to your chosen AI provider (e.g., OpenAI or Groq) and nowhere else.
 
 ## License
-
 MIT
